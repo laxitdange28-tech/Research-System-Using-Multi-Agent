@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Research Studio — Clear thinking starts here</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] }, colors: { ink: '#19241f', moss: '#416a54', paper: '#f7f6f2' } } } };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    h1,h2,h3,.display { font-family: 'Manrope', sans-serif; }
+    .grain { background-image: radial-gradient(#354b3d 0.55px, transparent 0.55px); background-size: 7px 7px; }
+    .report-copy { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .result-card { transition: border-color .2s ease, box-shadow .2s ease; }
+    .result-card:hover { border-color: #d8e2d7; box-shadow: 0 12px 36px -28px rgba(31,48,38,.32); }
+    .report-link { color: #416a54; text-decoration: underline; text-decoration-color: #a8bba9; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    .report-link:hover { color: #254936; text-decoration-color: currentColor; }
+    body.dark-mode { background: #111915; color: #e7eee8; }
+    body.dark-mode .bg-paper { background-color: #111915; }
+    body.dark-mode .bg-white, body.dark-mode article { background-color: #1b2720 !important; border-color: #34443a !important; }
+    body.dark-mode .bg-\[\#fcfcfa\] { background-color: #18221c !important; }
+    body.dark-mode .bg-\[\#f0f4ed\], body.dark-mode .bg-\[\#f1f5ef\] { background-color: #202e25 !important; }
+    body.dark-mode .border-\[\#e4e5dd\], body.dark-mode .border-\[\#e6e8e0\], body.dark-mode .border-\[\#e5e7df\], body.dark-mode .border-\[\#edf0ea\], body.dark-mode .border-\[\#dfe4dc\] { border-color: #34443a !important; }
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode label, body.dark-mode .text-ink { color: #e7eee8; }
+    body.dark-mode p, body.dark-mode .text-\[\#69746d\], body.dark-mode .text-\[\#647168\], body.dark-mode .text-\[\#3d4a42\], body.dark-mode .text-\[\#4d5951\], body.dark-mode .text-\[\#526057\], body.dark-mode .text-\[\#59655d\], body.dark-mode .text-\[\#77827a\], body.dark-mode .text-\[\#7b867e\], body.dark-mode .text-\[\#879189\], body.dark-mode .text-\[\#89938b\] { color: #b5c2b8; }
+    body.dark-mode .text-moss, body.dark-mode .report-link { color: #a5c5a9; }
+    body.dark-mode .text-white { color: #fff; }
+    body.dark-mode .bg-ink { background-color: #263a2d; }
+    body.dark-mode textarea { background-color: #18221c; border-color: #405145; color: #e7eee8; }
+    body.dark-mode textarea::placeholder { color: #829087; }
+    body.dark-mode .bg-\[\#edf3eb\], body.dark-mode .bg-\[\#e5eee4\] { background-color: #2a3b2e !important; }
+    .spinner { border: 2px solid #d9e2d9; border-top-color: #416a54; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+  <div class="min-h-screen">
+    <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6 lg:px-10">
+      <a href="/" class="flex items-center gap-3" aria-label="Research Studio home">
+        <span class="grid h-10 w-10 place-items-center rounded-xl bg-ink text-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5V5.8c0-.9.7-1.6 1.6-1.6h12.8c.9 0 1.6.7 1.6 1.6v13.7l-4-2.6-4 2.6-4-2.6-4 2.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8h8M8 11.5h8M8 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="display text-[15px] font-extrabold tracking-tight">Research<span class="text-moss">Studio</span></span>
+      </a>
+      <div class="flex items-center gap-3">
+      <div class="hidden items-center gap-2 rounded-full border border-[#e4e5dd] bg-white/70 px-3 py-2 text-xs font-semibold text-[#647168] sm:flex">
+        <span class="h-2 w-2 rounded-full bg-[#79a483]"></span> AI research workspace
+      </div>
+      <button id="theme-toggle" type="button" class="rounded-full border border-[#dfe4dc] bg-white px-3.5 py-2 text-xs font-bold text-[#526057] transition hover:border-moss hover:text-moss" aria-label="Switch to dark mode" aria-pressed="false">🌙 Dark</button>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 pb-16 pt-10 lg:px-10 lg:pt-16">
+      <section class="grid items-center gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
+        <div class="max-w-xl">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dfe6dc] bg-white/70 px-3 py-1.5 text-xs font-bold uppercase tracking-[.12em] text-moss">
+            <span class="text-sm">✳</span> Research, made useful
+          </div>
+          <h1 class="display text-5xl font-semibold leading-[1.08] tracking-[-.055em] sm:text-6xl">Turn a question into <span class="text-moss">understanding.</span></h1>
+          <p class="mt-6 max-w-lg text-base leading-7 text-[#69746d]">Explore a topic with a focused research workflow. Get a structured report and a clear-eyed review, ready to build on.</p>
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#647168]">
+            <span class="flex items-center gap-2"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#e5eee4] text-[11px] text-moss">1</span> Search the web</span>
+            <span class="flex items-center gap-2"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#e5eee4] text-[11px] text-moss">2</span> Read deeper</span>
+            <span class="flex items-center gap-2"><span class="grid h-5 w-5 place-items-center rounded-full bg-[#e5eee4] text-[11px] text-moss">3</span> Review the report</span>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-[2rem] bg-[#e9eee6] blur-2xl"></div>
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-[#e6e8e0] bg-white shadow-[0_24px_80px_-38px_rgba(31,48,38,.25)]">
+            <div class="grain absolute right-0 top-0 h-36 w-36 opacity-[.07]"></div>
+            <div class="relative border-b border-[#edf0ea] px-7 pb-6 pt-7 sm:px-9 sm:pt-9">
+              <div class="flex items-center justify-between">
+                <div><p class="text-xs font-bold uppercase tracking-[.14em] text-moss">Start exploring</p><h2 class="display mt-2 text-2xl font-bold tracking-tight">What are you curious about?</h2></div>
+                <span class="hidden h-11 w-11 place-items-center rounded-2xl bg-[#f1f5ef] text-moss sm:grid"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/></svg></span>
+              </div>
+            </div>
+            <form id="research-form" class="px-7 py-6 sm:px-9">
+              <label for="topic" class="mb-2 block text-sm font-semibold text-[#3d4a42]">Research topic</label>
+              <textarea id="topic" name="topic" rows="3" minlength="3" maxlength="500" required placeholder="For example: How are cities adapting to extreme heat?" class="w-full resize-y rounded-xl border border-[#dfe4dc] bg-[#fcfcfa] px-4 py-3.5 text-[15px] leading-6 outline-none transition placeholder:text-[#a1aaa2] focus:border-moss focus:ring-4 focus:ring-[#416a54]/10"></textarea>
+              <div class="mt-2 flex items-center justify-between text-xs text-[#879189]"><span>Be specific for more useful findings.</span><span id="char-count">0 / 500</span></div>
+              <button id="submit-button" type="submit" class="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3.5 text-sm font-bold text-white transition hover:bg-moss focus:outline-none focus:ring-4 focus:ring-moss/20 disabled:cursor-wait disabled:opacity-70">
+                <span id="button-label">Generate research report</span><span aria-hidden="true">↗</span>
+              </button>
+              <p id="status" class="mt-3 min-h-5 text-center text-sm text-[#77827a]" role="status" aria-live="polite"></p>
+            </form>
+            <div class="flex items-center gap-3 border-t border-[#edf0ea] bg-[#fcfcfa] px-7 py-4 text-xs text-[#7b867e] sm:px-9"><svg class="shrink-0 text-moss" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Research may take a minute while sources are gathered and reviewed.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="mt-16 hidden scroll-mt-8" aria-live="polite">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[#e5e7df] pb-5"><div><p class="text-xs font-bold uppercase tracking-[.14em] text-moss">Research brief</p><h2 id="result-title" class="display mt-2 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl"></h2></div><button id="copy-report" class="rounded-lg border border-[#dfe4dc] bg-white px-4 py-2.5 text-sm font-semibold text-[#526057] transition hover:border-moss hover:text-moss">Copy report</button></div>
+        <div class="grid gap-5 lg:grid-cols-[1.55fr_.8fr]">
+          <article class="result-card rounded-2xl border border-[#e6e8e0] bg-white p-6 shadow-sm sm:p-8"><div class="mb-5 flex items-center gap-3 border-b border-[#edf0ea] pb-4"><span class="grid h-9 w-9 place-items-center rounded-xl bg-[#edf3eb] text-moss">✎</span><div><p class="text-sm font-bold">Research report</p><p class="mt-0.5 text-xs text-[#89938b]">Key findings and sources</p></div></div><div id="report-output" class="report-copy text-[15px] leading-7 text-[#4d5951]"></div></article>
+          <aside class="result-card h-fit rounded-2xl border border-[#e6e8e0] bg-[#f0f4ed] p-6 sm:p-7"><div class="flex items-center gap-3 border-b border-[#dfe7dc] pb-4"><span class="grid h-9 w-9 place-items-center rounded-xl bg-white text-moss">◎</span><div><p class="text-sm font-bold">Critic review</p><p class="mt-0.5 text-xs text-[#89938b]">Quality check and feedback</p></div></div><div id="feedback-output" class="report-copy mt-5 text-sm leading-6 text-[#59655d]"></div></aside>
+        </div>
+      </section>
+      <footer class="mt-20 flex flex-col justify-between gap-2 border-t border-[#e5e7df] pt-5 text-xs text-[#879189] sm:flex-row"><span>Research Studio</span><span>Think clearly. Go deeper.</span></footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
